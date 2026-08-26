@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>For My Sister 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="effects-layer"></div>
+
+  <button id="theme-toggle" aria-label="Toggle day/night mode">🌙</button>
+
+  <div id="music-player">
+    <button id="music-play" aria-label="Play music">▶</button>
+    <button id="music-pause" aria-label="Pause music" style="display:none">⏸</button>
+    <button id="music-mute" aria-label="Mute/unmute">🔊</button>
+  </div>
+  <audio id="bg-music" loop preload="none">
+    <source src="audio/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SCREEN 1: WELCOME -->
+  <section id="screen-welcome" class="screen active">
+    <div class="screen-inner">
+      <div class="glass-card welcome-card">
+        <h1 class="welcome-title">Hey, Sis! 🌸</h1>
+        <p class="welcome-subtitle" id="welcome-text"></p>
+        <h2 class="welcome-question" id="welcome-question"></h2>
+        <p class="welcome-hint">Choose carefully... 😏</p>
+        <div class="btn-group">
+          <button class="btn btn-yes" id="btn-yes">YES 😊</button>
+          <button class="btn btn-no" id="btn-no">NO 😂</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: NO RESPONSE -->
+  <section id="screen-no" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card no-card">
+        <p class="no-message" id="no-message"></p>
+        <div class="btn-group" id="no-buttons">
+          <button class="btn btn-no-round" id="btn-no-again">NO 😂</button>
+          <button class="btn btn-continue" id="btn-no-continue" style="display:none">Continue Anyway →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: YES CELEBRATION -->
+  <section id="screen-yes" class="screen">
+    <div class="screen-inner">
+      <div id="yes-confetti-container" class="confetti-container"></div>
+      <div class="glass-card yes-card">
+        <h1 class="yes-title">YES! 🎉💗</h1>
+        <p class="yes-subtitle" id="yes-subtitle"></p>
+        <p class="yes-text" id="yes-text"></p>
+        <button class="btn btn-continue" id="btn-yes-continue">Continue 🌸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: SECRET LETTER -->
+  <section id="screen-letter" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card letter-card">
+        <h2 class="letter-greeting" id="letter-greeting"></h2>
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="envelope-icon">💌</span>
+          </div>
+        </div>
+        <button class="btn btn-letter" id="btn-open-letter">Open Letter</button>
+        <div class="letter-content" id="letter-content" style="display:none">
+          <div class="letter-paper" id="letter-paper"></div>
+          <button class="btn btn-continue" id="btn-letter-continue">Continue 🌸</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: APPRECIATION CARDS -->
+  <section id="screen-appreciation" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card appreciation-card-container">
+        <h2 class="appreciation-title" id="appreciation-title"></h2>
+        <div class="appreciation-grid" id="appreciation-grid"></div>
+        <button class="btn btn-continue" id="btn-appreciation-continue" style="display:none">Continue 🌸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: SIBLING BOND -->
+  <section id="screen-sibling" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card sibling-card">
+        <h2 class="sibling-title" id="sibling-title"></h2>
+        <p class="sibling-subtitle" id="sibling-subtitle"></p>
+        <p class="sibling-body" id="sibling-body"></p>
+
+        <div class="sibling-visual" id="sibling-visual">
+          <div class="sibling-node" id="sibling-node-0" role="button" tabindex="0">
+            <div class="sibling-glow"></div>
+            <div class="sibling-icon" id="sibling-icon-0"></div>
+            <div class="sibling-name" id="sibling-name-0"></div>
+            <div class="sibling-message" id="sibling-msg-0"></div>
+          </div>
+
+          <div class="sibling-line sibling-line-1"></div>
+          <div class="sibling-center-bond" id="sibling-bond-icon">🤝</div>
+          <div class="sibling-line sibling-line-2"></div>
+
+          <div class="sibling-node" id="sibling-node-1" role="button" tabindex="0">
+            <div class="sibling-glow"></div>
+            <div class="sibling-icon" id="sibling-icon-1"></div>
+            <div class="sibling-name" id="sibling-name-1"></div>
+            <div class="sibling-message" id="sibling-msg-1"></div>
+          </div>
+
+          <div class="sibling-node sibling-node-sister" id="sibling-node-2" role="button" tabindex="0">
+            <div class="sibling-glow"></div>
+            <div class="sibling-icon" id="sibling-icon-2"></div>
+            <div class="sibling-name" id="sibling-name-2"></div>
+            <div class="sibling-message" id="sibling-msg-2"></div>
+          </div>
+        </div>
+
+        <div class="sibling-bond-reveal" id="sibling-bond-reveal" style="display:none">
+          <p class="sibling-reveal-text" id="sibling-reveal-text"></p>
+          <p class="sibling-reveal-subtext" id="sibling-reveal-subtext"></p>
+        </div>
+
+        <div class="sibling-signature" id="sibling-signature" style="display:none">
+          <p class="sibling-sig-line" id="sibling-sig-line"></p>
+          <p class="sibling-sig-names" id="sibling-sig-names"></p>
+          <p class="sibling-sig-footer" id="sibling-sig-footer"></p>
+        </div>
+
+        <button class="btn btn-continue" id="btn-sibling-continue" style="display:none">Continue 🌸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: QUIZ -->
+  <section id="screen-quiz" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card quiz-card">
+        <h2 class="quiz-title" id="quiz-title"></h2>
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-result" id="quiz-result" style="display:none">
+          <p id="quiz-result-text"></p>
+          <button class="btn btn-continue" id="btn-quiz-continue">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 8: MYSTERY GIFT -->
+  <section id="screen-gift" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card gift-card">
+        <h2 class="gift-title" id="gift-title"></h2>
+        <div class="gift-box" id="gift-box">
+          <div class="gift-lid" id="gift-lid">🎁</div>
+          <div class="gift-glow" id="gift-glow"></div>
+        </div>
+        <button class="btn btn-gift" id="btn-open-gift">Open It</button>
+        <div class="gift-reveal" id="gift-reveal" style="display:none">
+          <p class="gift-message" id="gift-message"></p>
+          <p class="gift-submessage" id="gift-submessage"></p>
+          <button class="btn btn-continue" id="btn-gift-continue">Continue 🌸</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: FINAL MESSAGE -->
+  <section id="screen-final" class="screen">
+    <div class="screen-inner">
+      <div class="glass-card final-card">
+        <h2 class="final-title" id="final-title"></h2>
+        <div class="final-messages" id="final-messages"></div>
+        <h1 class="final-shine" id="final-shine"></h1>
+        <p class="final-signoff" id="final-signoff"></p>
+        <p class="final-footer" id="final-footer"></p>
+        <button class="btn btn-restart" id="btn-restart">Experience Again 🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
